@@ -1,0 +1,32 @@
+﻿@model MVCTestApp.Models.InsertCls
+@{
+    ViewBag.Title = "insert_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>User Insert</h2>
+<div>
+    @using (Html.BeginForm("Insert_click", "DBInsert", FormMethod.Post))
+    {
+        <div><label>Name:</label></div>
+        <div>
+            @Html.TextBoxFor(m => m.Name)@*set*@
+            @Html.ValidationMessageFor(m => m.Name)
+        </div>
+        <div><label>Age:</label></div>
+        <div>
+            @Html.TextBoxFor(m => m.Age)
+            @Html.ValidationMessageFor(m => m.Age)
+        </div>
+        <div><label>Email:</label></div>
+        <div>
+            @Html.TextBoxFor(m => m.Email)
+            @Html.ValidationMessageFor(m => m.Email)
+        </div>
+        <div>
+           <input type="submit" value="Insert"/>
+            @Html.DisplayFor(m=>m.message)
+        </div>
+    }
+</div>
+
